@@ -8,7 +8,7 @@ The research project website lives in [`docs/`](docs/). It contains saved novel-
 
 The intended GitHub Pages address is **https://arid29.github.io/GapSplat/**.
 
-To deploy, open **Settings → Pages → Build and deployment → Source → GitHub Actions**. The included `Deploy project page` workflow publishes `docs/` on updates to `main`.
+GitHub Pages publishes the `docs/` directory on the `main` branch. In **Settings → Pages → Build and deployment**, the source is **Deploy from a branch**, with **main /docs** selected. Updates pushed to `main` are published automatically; `.nojekyll` keeps the site static without a build step.
 
 For local preview:
 
