@@ -35,4 +35,4 @@ This repository currently contains the project website. It does not contain the 
 
 Authors: Arindam Dutta, Sarosij Bose, and Amit K. Roy-Chowdhury, University of California, Riverside.
 
-`docs/assets/metrics-data.js` contains the values transcribed from Tables 1–5 of the supplied manuscript. The manuscript PDF is intentionally excluded from the website; add a public paper/arXiv link when available. No venue or publication status is asserted.
+`docs/assets/metrics-data.js` contains the values transcribed from Tables 1–2 of the supplied manuscript for DL3DV-10K and RealEstate10K, with all ten metrics displayed. The manuscript PDF is intentionally excluded from the website; add a public paper/arXiv link when available. No venue or publication status is asserted.
