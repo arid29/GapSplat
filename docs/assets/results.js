@@ -6,7 +6,7 @@ const ABLATION_DATA=[{"id":"feedback-cafe-seating","title":"Cafe seating","witho
 const PLY_NAMES={"cloud-a-gapsplat":"GapSplat","cloud-a-worldmirror":"WorldMirror","cloud-b-gapsplat":"GapSplat","cloud-b-worldmirror":"WorldMirror"};
 const METHOD_LABEL={depthsplat:"DepthSplat",yonosplat:"YoNoSplat",da3:"DA3-3DGS",worldmirror:"WorldMirror",reconsplat:"ReconSplat",OURS:"GapSplat"};
 const METHOD_KEYS=["depthsplat","yonosplat","da3","worldmirror","reconsplat","OURS"];
-function methodOptions(selected){return METHOD_KEYS.map(k=>`<option value="${k}" ${k===selected?"selected":""}>${METHOD_LABEL[k]}</option>`).join("");}
+function methodOptions(selected){return METHOD_KEYS.filter(k=>k!=='OURS').map(k=>`<option value="${k}" ${k===selected?"selected":""}>${METHOD_LABEL[k]}</option>`).join("");}
 // Muted paired autoplay. No playback controls; loop both videos together.
 function autoplayPair(vv,container,error){
  let visible=false,starting=false,epoch=0,blocked=false;
@@ -41,15 +41,15 @@ function autoplayPair(vv,container,error){
  container.addEventListener('click',()=>{if(blocked)start();});
  return {reset,start};
 }
-const sceneSelect=document.getElementById('scene-select'),leftMethod=document.getElementById('left-method'),rightMethod=document.getElementById('right-method');
+const sceneSelect=document.getElementById('scene-select'),rightMethod=document.getElementById('right-method');
 const videos=[document.getElementById('main-left'),document.getElementById('main-right')],rail=document.getElementById('scene-rail');
 const pair=autoplayPair(videos,document.querySelector('.player-grid'),document.getElementById('main-error'));
-leftMethod.innerHTML=methodOptions('OURS');rightMethod.innerHTML=methodOptions('depthsplat');
+rightMethod.innerHTML=methodOptions('depthsplat');
 sceneSelect.innerHTML=VIDEO_DATA.map((c,i)=>`<option value="${i}">${c.title}</option>`).join('');
 function loadMethods(){
  const c=VIDEO_DATA[Number(sceneSelect.value)];pair.reset();
  videos.forEach((v,i)=>{
-  const k=i===0?leftMethod.value:rightMethod.value,tag=v.parentElement.querySelector('.player-tag');
+  const k=i===0?'OURS':rightMethod.value,tag=v.parentElement.querySelector('.player-tag');
   v.src=c.videos[k];v.poster=c.posters[k];v.load();
   tag.innerHTML=k==='OURS'?'<span class="wordmark">GapSplat</span>':METHOD_LABEL[k];tag.classList.toggle('ours',k==='OURS');
  });
@@ -62,7 +62,7 @@ function setScene(index){
 }
 VIDEO_DATA.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='scene-thumb';b.innerHTML=`<img src="${c.posters.OURS}" alt="" loading="lazy"><span>${c.title}</span>`;b.addEventListener('click',()=>setScene(i));rail.appendChild(b);});
 sceneSelect.addEventListener('change',()=>setScene(Number(sceneSelect.value)));
-leftMethod.addEventListener('change',loadMethods);rightMethod.addEventListener('change',loadMethods);
+rightMethod.addEventListener('change',loadMethods);
 document.getElementById('scene-prev').addEventListener('click',()=>setScene(Number(sceneSelect.value)-1));
 document.getElementById('scene-next').addEventListener('click',()=>setScene(Number(sceneSelect.value)+1));
 setScene(VIDEO_DATA.findIndex(c=>c.id==='case-38'));

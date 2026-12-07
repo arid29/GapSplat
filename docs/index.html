@@ -12,8 +12,8 @@
 <title>GapSplat — Two Views, One World</title>
 <link rel="canonical" href="https://arid29.github.io/GapSplat/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/results.js"></script><script defer src="assets/site.js"></script><script defer src="assets/metrics-data.js"></script><script defer src="assets/metrics.js"></script>
+<link rel="stylesheet" href="assets/site.css?v=32e9d45d8c2e">
+<script defer src="assets/results.js?v=323ca37c398f"></script><script defer src="assets/site.js"></script><script defer src="assets/metrics-data.js"></script><script defer src="assets/metrics.js"></script>
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="top"><div class="topin"><a class="brand wordmark" href="#">GapSplat<span class="brand-dot">.</span></a>
@@ -43,8 +43,8 @@
 <div class="section-head"><p class="kicker">NOVEL-VIEW SYNTHESIS</p><h2 id="results-title">See the scene from another view.</h2><p>Choose a scene and compare <span class="wordmark">GapSplat</span> with five reconstruction methods.</p></div>
 <div class="viewer-shell">
 <div class="comparison-panel"><div class="comparison-context"><span class="context-label">Observed views</span><div class="input-pair" id="active-inputs"></div><div class="scene-toolbar"><button class="nav-button" id="scene-prev" type="button" aria-label="Previous scene">‹</button><select id="scene-select" aria-label="Choose a scene"></select><button class="nav-button" id="scene-next" type="button" aria-label="Next scene">›</button></div></div>
-<div class="comparison-output"><div class="method-picks"><div class="method-pick"><label for="left-method">Compare</label><select id="left-method" aria-label="Left comparison method"></select></div><div class="method-pick"><label for="right-method">Against</label><select id="right-method" aria-label="Right comparison method"></select></div></div>
-<div class="player-grid"><div class="player"><span class="player-tag"></span><video id="main-left" playsinline muted preload="none" aria-label="Left novel-view comparison"></video></div><div class="player"><span class="player-tag"></span><video id="main-right" playsinline muted preload="none" aria-label="Right novel-view comparison"></video></div></div>
+<div class="comparison-output"><div class="method-picks"><div class="method-pick"><span class="method-caption">Compare</span><div class="fixed-method wordmark" id="fixed-left-method">GapSplat</div></div><div class="method-pick"><label for="right-method">Against</label><select id="right-method" aria-label="Right comparison method"></select></div></div>
+<div class="player-grid"><div class="player"><span class="player-tag"></span><video id="main-left" playsinline muted preload="none" aria-label="GapSplat novel-view reconstruction"></video></div><div class="player"><span class="player-tag"></span><video id="main-right" playsinline muted preload="none" aria-label="Right novel-view comparison"></video></div></div>
 <p class="main-error" id="main-error" role="status" hidden></p></div></div>
 <details class="browse-scenes"><summary>Browse more scenes</summary><div id="scene-rail" class="scene-rail" aria-label="Scene thumbnails"></div></details>
 </div></section>
